@@ -10,8 +10,8 @@ from PIL import Image
 
 from extrator import extrair_campos, ler_texto
 
-st.set_page_config(page_title="Leitor de Documentos com OCR", page_icon="🧾")
-st.title("🧾 Leitor de Documentos com OCR")
+st.set_page_config(page_title="Leitor de Documentos com OCR", page_icon=":page_facing_up:")
+st.title("Leitor de Documentos com OCR")
 st.write("Envie fotos ou imagens de recibos e notas. O sistema lê o texto com **Tesseract** "
          "e extrai **empresa, CNPJ, data e valor total** para uma planilha.")
 
@@ -24,7 +24,7 @@ if arquivos:
         with st.spinner(f"Lendo {arq.name}..."):
             doc = extrair_campos(ler_texto(img), arq.name)
         linhas.append(doc.resumo())
-        with st.expander(f"📄 {arq.name}"):
+        with st.expander(arq.name):
             col1, col2 = st.columns(2)
             col1.image(img, use_container_width=True)
             col2.json(doc.resumo())
@@ -36,4 +36,4 @@ if arquivos:
 
     buffer = io.BytesIO()
     tabela.to_excel(buffer, index=False)
-    st.download_button("⬇️ Baixar planilha (.xlsx)", buffer.getvalue(), "documentos.xlsx")
+    st.download_button("Baixar planilha (.xlsx)", buffer.getvalue(), "documentos.xlsx")
