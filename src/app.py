@@ -26,13 +26,13 @@ if arquivos:
         linhas.append(doc.resumo())
         with st.expander(arq.name):
             col1, col2 = st.columns(2)
-            col1.image(img, use_container_width=True)
+            col1.image(img, width="stretch")
             col2.json(doc.resumo())
             col2.text_area("Texto lido pelo OCR", doc.texto, height=180)
 
     tabela = pd.DataFrame(linhas)
     st.subheader("Resultado")
-    st.dataframe(tabela, use_container_width=True)
+    st.dataframe(tabela, width="stretch")
 
     buffer = io.BytesIO()
     tabela.to_excel(buffer, index=False)
