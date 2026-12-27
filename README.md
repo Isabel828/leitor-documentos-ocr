@@ -232,6 +232,8 @@ python -m pytest tests
 
 Resultado da última execução: **4 testes, 4 aprovados, 0 falhas**.
 
+Os testes rodam automaticamente no GitHub Actions a cada envio de código.
+
 | Teste | O que verifica |
 |---|---|
 | `test_para_float` | Conversão de `1.234,56` para `1234.56` |
